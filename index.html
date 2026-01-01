@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nifty Index Change Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Nifty Index % Change</h1>
+      <p>Select a time range to compare percentage changes across popular Nifty indices, pulled live from Yahoo Finance with a Google Finance fallback.</p>
+    </header>
+
+    <section class="controls" aria-label="Time range selector">
+      <button class="time-button active" data-range="1D">1D Chg%</button>
+      <button class="time-button" data-range="1W">1W Chg%</button>
+      <button class="time-button" data-range="1M">1M Chg%</button>
+      <button class="time-button" data-range="3M">3M Chg%</button>
+      <button class="time-button" data-range="6M">6M Chg%</button>
+      <button class="time-button" data-range="1Y">1Y Chg%</button>
+    </section>
+
+    <section class="status-bar" aria-live="polite">
+      <div>
+        <p class="status-text" id="dataStatus">Loading latest index data…</p>
+        <p class="status-subtext" id="dataSource">Data fetched in-browser from Yahoo Finance, with Google Finance as fallback.</p>
+      </div>
+      <button class="refresh-button" id="refreshButton" type="button">Refresh data</button>
+    </section>
+
+    <section class="chart-card">
+      <div class="chart-header">
+        <div>
+          <p class="chart-subtitle">Bar heights show total percentage change.</p>
+          <p class="chart-subtitle">Hover any bar for exact values; negative moves fall below the zero line.</p>
+        </div>
+        <div class="legend">
+          <span class="legend-swatch positive"></span>
+          <span>Gain</span>
+          <span class="legend-swatch negative"></span>
+          <span>Loss</span>
+        </div>
+      </div>
+      <canvas id="niftyChart" aria-label="Nifty index percentage change chart"></canvas>
+    </section>
+
+    <section class="notes">
+      <h2>How to use this chart</h2>
+      <ul>
+        <li>Click a time range to redraw the bars for that horizon.</li>
+        <li>Read exact values in the hover tooltip.</li>
+        <li>Values are fetched directly from Yahoo Finance. If fetching fails, the chart tries Google Finance and otherwise falls back to the bundled sample data.</li>
+        <li>Edit <code>INDEX_UNIVERSE</code> in <code>app.js</code> to add or remove indices.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
