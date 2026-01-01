@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nifty Index Change — Basic Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Basic Nifty Index % Change Demo</h1>
+      <p>This minimal page loads the existing chart, styles, and live data logic for quick testing.</p>
+    </header>
+
+    <section class="chart-card">
+      <canvas id="niftyChart" aria-label="Nifty index percentage change chart"></canvas>
+    </section>
+
+    <section class="notes">
+      <h2>How to test</h2>
+      <ul>
+        <li>Open this file in your browser with a local server (for example <code>python -m http.server</code>).</li>
+        <li>Watch the status bar from <code>app.js</code> in your console for live data fetch results.</li>
+        <li>Edit <code>INDEX_UNIVERSE</code> in <code>app.js</code> if you want to change which indices are shown.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
